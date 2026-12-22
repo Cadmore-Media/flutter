@@ -30,7 +30,7 @@ has not been tested in an app.
 | What you see | Likely cause |
 |---|---|
 | `Because my_app depends on cadmore_player ... version solving failed` | Your Flutter is older than 3.50.4. Run `flutter upgrade` |
-| `flutter pub get` cannot reach the repository | Git is not installed, or you are not signed in with access |
+| `flutter pub get` cannot reach the repository | Git is not installed, or your network blocks `github.com` |
 | Blank in a release build, fine in debug | The `INTERNET` permission is missing from the main manifest |
 | "Media Not Found" | The address is wrong, or was not the `src` of an embed code |
 | `RenderBox was not laid out` or unbounded height | The player is in a scrolling list without a height |

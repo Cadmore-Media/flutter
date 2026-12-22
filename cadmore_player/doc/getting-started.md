@@ -30,9 +30,8 @@ cd my_app
 
 ## 1. Add the package
 
-Use whichever way Cadmore gave you.
-
-**From Git** (usual). You need Git installed, and access to the repository:
+**From Git** (usual). You need Git installed. The repository is public, so you do not need a
+GitHub account:
 
 ```yaml
 dependencies:
@@ -40,16 +39,19 @@ dependencies:
     git:
       url: https://github.com/Cadmore-Media/flutter.git
       path: cadmore_player
+      ref: v0.1.0
 ```
 
-To stay on one version, add `ref:` with a tag or commit id that Cadmore gives you, under `url:`.
+`ref:` keeps your app on one version. To upgrade, change it to a newer tag from the
+[releases page](https://github.com/Cadmore-Media/flutter/releases).
 
-**From a folder** (if you were sent a zip). Unzip it next to your app:
+**From a folder** (if you cannot use Git). Download the source zip from the
+[releases page](https://github.com/Cadmore-Media/flutter/releases) and unzip it next to your app:
 
 ```yaml
 dependencies:
   cadmore_player:
-    path: ../cadmore_player
+    path: ../flutter-0.1.0/cadmore_player
 ```
 
 Then:
