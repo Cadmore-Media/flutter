@@ -1,8 +1,8 @@
+import 'dart:async';
+
+import 'package:cadmore_player/cadmore_player.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'player_pip.dart';
-import 'player_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -32,6 +32,8 @@ class _TestScreenState extends State<TestScreen> {
   );
   Uri? _playerUrl;
   int _loadCount = 0;
+  CadmorePlayerController? _player;
+  String _said = 'Events appear here.';
 
   // The header hides itself in landscape, where height is scarce. The handle
   // under it overrides that until the phone is next rotated.
@@ -41,14 +43,15 @@ class _TestScreenState extends State<TestScreen> {
   @override
   void initState() {
     super.initState();
-    PlayerPip.floating.addListener(_floatingChanged);
+    CadmorePictureInPicture.floating.addListener(_floatingChanged);
   }
 
   void _floatingChanged() => setState(() {});
 
   @override
   void dispose() {
-    PlayerPip.floating.removeListener(_floatingChanged);
+    CadmorePictureInPicture.floating.removeListener(_floatingChanged);
+    _player?.dispose();
     _url.dispose();
     super.dispose();
   }
@@ -65,10 +68,42 @@ class _TestScreenState extends State<TestScreen> {
       return;
     }
     FocusScope.of(context).unfocus();
+    final player = CadmorePlayerController();
+    player.events.listen(_heard);
+    final old = _player;
     setState(() {
+      _player = player;
       _playerUrl = uri;
       _loadCount++;
+      _said = 'Loading...';
     });
+    // After the old player widget has gone.
+    WidgetsBinding.instance.addPostFrameCallback((_) => old?.dispose());
+  }
+
+  // Where an app would pass events on to its analytics.
+  void _heard(CadmorePlayerEvent event) {
+    // Several a second: too many to print.
+    if (event.method.endsWith('TimeUpdate')) return;
+    debugPrint('Player event: ${event.method} ${event.data}');
+    final detail =
+        event.data['percent'] ?? event.data['speed'] ?? event.data['status'];
+    if (mounted) {
+      setState(() => _said = '${event.method} ${detail ?? ''}');
+    }
+  }
+
+  void _say(String text) {
+    debugPrint('Player answer: $text');
+    if (mounted) setState(() => _said = text);
+  }
+
+  Future<void> _askTime() async {
+    try {
+      _say('currentTime ${await _player?.currentTime()}');
+    } on TimeoutException {
+      _say('No answer');
+    }
   }
 
   @override
@@ -79,7 +114,7 @@ class _TestScreenState extends State<TestScreen> {
       _headerChoice = null;
     }
     // The floating window is small: nothing but the Player goes in it.
-    final floating = PlayerPip.floating.value;
+    final floating = CadmorePictureInPicture.floating.value;
     // With nothing loaded the URL box is the whole point, so it stays.
     final showHeader =
         !floating &&
@@ -100,21 +135,58 @@ class _TestScreenState extends State<TestScreen> {
                 child: _header(),
               ),
             ),
-            if (_playerUrl != null && !floating) _headerHandle(showHeader),
+            _playerUrl != null && !floating
+                ? _headerHandle(showHeader)
+                : const SizedBox.shrink(),
             Expanded(
+              // The widgets around it come and go. Without a key the player
+              // would be built again when the app floats, and reload.
+              key: const ValueKey('player'),
               child: _playerUrl == null
                   ? const Center(
                       child: Text('Paste a Player URL and tap Load.'),
                     )
-                  : PlayerView(
+                  : CadmorePlayer(
                       // A new key builds a fresh web view for each load.
                       key: ValueKey(_loadCount),
                       url: _playerUrl!,
+                      controller: _player,
+                      onError: (message) => _say('Could not load: $message'),
                     ),
             ),
+            showHeader && _player != null
+                ? _commands()
+                : const SizedBox.shrink(),
           ],
         ),
       ),
+    );
+  }
+
+  /// A few of the commands an app can send.
+  Widget _commands() {
+    Widget button(String label, VoidCallback act) =>
+        TextButton(onPressed: act, child: Text(label));
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(_said, maxLines: 1, overflow: TextOverflow.ellipsis),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              button('Play', () => _player?.play()),
+              button('Pause', () => _player?.pause()),
+              button('At 60s', () => _player?.startAt(60)),
+              button('Time?', _askTime),
+              button('CC', () => _player?.toggleCaptions()),
+              button('Mute', () => _player?.toggleMute()),
+              button('1.5x', () => _player?.setSpeed(1.5)),
+              button('Full', () => _player?.toggleFullScreen()),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
