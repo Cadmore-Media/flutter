@@ -116,7 +116,8 @@ With more height than the video needs, the Player shows its transcript below.
 ## Full screen
 
 The Player's own full screen button works, and the Android back button leaves full screen. The
-commands `toggleFullScreen()` did nothing in testing, because the web view wants a tap.
+command `toggleFullScreen()` worked on an iPhone simulator but does nothing on Android, where the
+web view wants a tap.
 
 ## Picture in picture
 

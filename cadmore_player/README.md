@@ -6,7 +6,7 @@ of the Player, shown in a web view. Your app gets every Player event and can con
 | | |
 |---|---|
 | Android 7 and later | Tested on an emulator |
-| iOS | Expected to work, **not yet tested**. No picture in picture |
+| iOS | Tried on an iPhone simulator only, **not yet on a real iPhone**. No picture in picture |
 | Web and desktop | Not supported |
 
 ```dart

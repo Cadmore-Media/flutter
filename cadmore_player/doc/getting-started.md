@@ -131,7 +131,8 @@ See [How to: picture in picture](how-to.md#picture-in-picture).
 
 ## iOS
 
-Nothing extra is expected for an `https` player, but **iOS has not been tested**.
+Nothing extra is expected for an `https` player. iOS has been tried on an iPhone simulator only,
+**not on a real iPhone**.
 
 ## Next
 

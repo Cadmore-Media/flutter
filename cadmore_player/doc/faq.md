@@ -39,7 +39,7 @@ has not been tested in an app.
 | The video restarts when the app floats | The player moved in the widget tree. Give its slot a `key` ([how](how-to.md#picture-in-picture)) |
 | No events | Listen in `initState`, and pass the same controller to the widget |
 | A question throws `TimeoutException` | The Player did not answer within five seconds |
-| `toggleFullScreen()` does nothing | The web view wants a tap. Use the Player's button |
+| `toggleFullScreen()` does nothing on Android | The web view wants a tap. Use the Player's button. (It worked on an iPhone simulator) |
 | Sound continues on another screen | Pause before you navigate |
 
 ## Looking inside the web view

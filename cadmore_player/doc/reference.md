@@ -58,8 +58,8 @@ Player later reaches your app without a new version of this package.
 | `setVolume(0.0 to 1.0)` | `setVolume` | Phones may ignore it |
 | `setSpeed(1.5)` | `setPlayspeed` | |
 | `toggleCaptions()` | `toggleCC` | |
-| `toggleFullScreen()` | `fullScreen` | With the transcript. **Needs a tap: see limits** |
-| `toggleFullScreenVideoOnly()` | `fullScreenVideoOnly` | Video only. **See limits** |
+| `toggleFullScreen()` | `fullScreen` | With the transcript. **Does nothing on Android (needs a tap).** Worked on an iPhone simulator |
+| `toggleFullScreenVideoOnly()` | `fullScreenVideoOnly` | Video only. **Does nothing on Android.** Not tried on iOS |
 | `collapseTranscript()` | `collapseTranscript` | |
 | `changeLanguage('es', 'Spanish')` | `changeLanguage` | |
 | `hotspot(key)` | `hotspot` | |

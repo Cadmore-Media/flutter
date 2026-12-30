@@ -87,7 +87,10 @@ class _TestScreenState extends State<TestScreen> {
     if (event.method.endsWith('TimeUpdate')) return;
     debugPrint('Player event: ${event.method} ${event.data}');
     final detail =
-        event.data['percent'] ?? event.data['speed'] ?? event.data['status'];
+        event.data['percent'] ??
+        event.data['speed'] ??
+        event.data['status'] ??
+        event.data['time'];
     if (mounted) {
       setState(() => _said = '${event.method} ${detail ?? ''}');
     }
